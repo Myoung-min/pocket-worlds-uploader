@@ -1,0 +1,65 @@
+* { box-sizing: border-box }
+:root { --ink: #103b40; --muted: #3d5c5c; --line: #cbd8cc; --paper: #faf8ee; --rust: #b3472a }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 "Segoe UI", Arial, sans-serif }
+.frame { width: min(1120px, 88%); margin-inline: auto }
+a { color: #12635d; text-underline-offset: .22em; text-decoration-thickness: 1px }
+a:hover { color: var(--rust) }
+a:focus-visible { outline: 3px solid #b3472a; outline-offset: 5px }
+.bar, footer, .brand, nav { display: flex; align-items: center }
+.bar { padding-block: 22px; justify-content: space-between; border-bottom: 1px solid var(--line) }
+.brand, nav a { text-decoration: none; color: inherit }
+.brand { gap: 12px; font-size: 19px; font-weight: 700; letter-spacing: -.6px }
+nav, footer { gap: 28px; font-size: 15px }
+nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--rust); text-decoration-thickness: 2px; text-underline-offset: 7px }
+.hero { display: grid; grid-template-columns: 1fr 48%; align-items: center; padding: 48px 0 58px; gap: 12px }
+.scene { width: 100%; height: auto }
+h1, h2, h3, p { margin: 0 }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.045em; text-wrap: balance }
+h1 { font-size: clamp(54px, 6.35vw, 86px); line-height: .99; margin: 20px 0 24px }
+h1 em { color: var(--rust) }
+h2 { font-size: clamp(30px, 3.1vw, 42px); line-height: 1.16 }
+h3 { font-size: 19px; letter-spacing: -.035em; margin-bottom: 8px }
+.eyebrow { color: #31685c; text-transform: uppercase; font-size: 12px; font-weight: 700; letter-spacing: .14em }
+.intro { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.5; max-width: 43ch; color: var(--muted) }
+.button { display: inline-flex; align-items: center; gap: 18px; padding: 13px 22px; margin-top: 28px; background: var(--ink); color: white; text-decoration: none; border-radius: 30px; font-size: 15px; font-weight: 600 }
+.button:hover { background: #20625c; color: white }
+.button span { font-size: 20px; line-height: 1 }
+.details { padding: 42px 0 55px; border-top: 1px solid var(--line) }
+.columns { display: grid; grid-template-columns: repeat(3,1fr); gap: 5%; margin-top: 32px }
+.columns section { border-top: 3px solid #649e86; padding-top: 17px }
+.columns section:nth-child(2) { border-color: #d96442 }
+.columns section:last-child { border-color: #d39d45 }
+.columns p, .notice p, article p, li { color: var(--muted) }
+.notice { background: #eaf0e4; padding: 32px 4%; border-radius: 16px; margin-bottom: 55px }
+.notice h2 { font-size: 29px }
+.notice p { margin-top: .6em; font-size: 16px }
+footer { padding-block: 22px 34px; border-top: 1px solid var(--line); flex-wrap: wrap }
+footer span { margin-right: auto }
+article { max-width: 730px; margin: 64px auto 80px }
+article h1 { font-size: clamp(44px,6vw,72px); margin: 14px 0 }
+article h2 { font-size: 32px; margin: 38px 0 14px }
+article .intro { max-width: none; margin-top: 28px }
+.date { font-size: 15px }
+article p + p, li + li { margin-top: 12px }
+article ul { padding-left: 22px }
+li::marker { color: var(--rust) }
+.back { display: inline-block; margin-top: 36px }
+@media (max-width: 800px) {
+  .hero, .columns { grid-template-columns: 1fr; gap: 24px }
+  .hero { padding: 38px 0 24px }
+  .scene { width: min(100%,460px); justify-self: center }
+  .intro { max-width: 55ch }
+  .bar { flex-wrap: wrap; gap: 18px; padding-block: 17px }
+  .details { padding: 32px 0 }
+  .notice { padding: 24px; margin-bottom: 35px }
+  article { margin-block: 40px 56px }
+  footer { gap: 12px 22px }
+}
+@media (max-width: 560px) {
+  .brand { font-size: 18px; gap: 8px }
+  nav { width: 100%; gap: 24px }
+  .button { font-size: 14px; padding: 12px 16px; gap: 9px }
+  h1 { font-size: clamp(40px,12vw,61px) }
+  .eyebrow { font-size: 11px; letter-spacing: .1em }
+  footer span { width: 100% }
+}
